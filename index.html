@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SolScope — Check any Solana token before you buy</title>
+<meta name="description" content="SolScope scores any Solana token 0-100 for rug risk: mint authority, holder concentration and real exit slippage. Every point lost comes with a written reason.">
+<style>
+:root{--bg:#0b1020;--panel:#131a2c;--line:#243049;--txt:#e8eef8;--dim:#93a1bb;--acc:#4ade80;--teal:#2dd4bf;--red:#ef6c60;--amber:#f0be5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);z-index:10}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font-weight:700;font-size:19px;letter-spacing:.2px}
+.logo span{color:var(--acc)}
+.nav a{color:var(--dim);font-size:14px}
+.nav a:hover{color:var(--txt)}
+.nav .spacer{flex:1}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px}
+.btn-primary{background:var(--acc);color:#06210f}
+.btn-ghost{border:1px solid var(--line);color:var(--txt)}
+.hero{padding:72px 0 44px;text-align:center}
+h1{font-size:44px;line-height:1.15;margin:0 0 18px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--dim);font-size:18px;max-width:680px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.shot{margin:44px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.shot img{display:block;width:100%}
+section{padding:58px 0;border-top:1px solid var(--line)}
+h2{font-size:27px;margin:0 0 8px}
+.lead{color:var(--dim);margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p{margin:0;color:var(--dim);font-size:14.5px}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.plan.best{border-color:var(--acc);box-shadow:0 0 0 1px rgba(74,222,128,.25)}
+.plan h3{margin:0 0 4px;font-size:17px}
+.plan .amount{font-size:36px;font-weight:700;margin:10px 0 2px}
+.plan .per{color:var(--dim);font-size:13px;margin-bottom:16px}
+.plan ul{margin:0 0 20px;padding-left:18px;color:var(--dim);font-size:14.5px}
+.plan li{margin-bottom:7px}
+.plan .btn{margin-top:auto;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.checks{list-style:none;padding:0;margin:0;color:var(--dim)}
+.checks li{padding-left:22px;position:relative;margin-bottom:9px}
+.checks li:before{content:"✓";position:absolute;left:0;color:var(--acc)}
+.checks li.no:before{content:"×";color:var(--red)}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:14px}
+footer a{color:var(--dim)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--dim);margin:10px 0 0;font-size:14.5px}
+.note{background:rgba(240,190,90,.08);border:1px solid rgba(240,190,90,.3);border-radius:10px;padding:14px 16px;color:#e9d6a8;font-size:14.5px}
+@media(max-width:640px){h1{font-size:32px}.hero{padding:48px 0 30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">Sol<span>Scope</span></div>
+  <a href="#features">Features</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <div class="spacer"></div>
+  <a class="btn btn-ghost" href="https://47-85-60-231.sslip.io/solscope/">Try it free</a>
+</div></header>
+
+<div class="wrap hero">
+  <h1>Check any Solana token<br><em>before</em> you buy it.</h1>
+  <p class="sub">Paste a mint address, get a 0–100 risk score. Every point deducted comes with a written
+  reason: who can still mint, how concentrated the holders are, and how far the price moves when
+  you try to sell.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://47-85-60-231.sslip.io/solscope/">Scan a token free</a>
+    <a class="btn btn-ghost" href="#pricing">See Pro</a>
+  </div>
+  <div class="shot"><img src="https://raw.githubusercontent.com/quant-zheng/solscope/main/assets/screenshot.png" alt="SolScope risk report"></div>
+</div>
+
+<section id="problem"><div class="wrap">
+  <h2>Price charts don't show exit risk</h2>
+  <p class="lead">A token can look alive and still be a rug. SolScope checks the four things charts hide.</p>
+  <div class="grid">
+    <div class="card"><h3>Mint &amp; freeze authority</h3><p>If the deployer can still mint new supply or freeze your wallet, the score drops immediately.</p></div>
+    <div class="card"><h3>Holder concentration</h3><p>Top-10, top-20 and top-40 ownership, converted into a number you can compare.</p></div>
+    <div class="card"><h3>Real exit slippage</h3><p>What selling $500 or $2,500 actually does to the price, computed from the deepest pool.</p></div>
+    <div class="card"><h3>Written reasons</h3><p>No black box. Every deduction lists the number that caused it.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>What you get</h2>
+  <p class="lead">The free scanner covers single lookups. Pro is for people who check tokens every day.</p>
+  <table>
+    <tr><th>Capability</th><th>Free</th><th>Pro</th></tr>
+    <tr><td>Single token scan</td><td>Unlimited</td><td>Unlimited</td></tr>
+    <tr><td>Full risk report with written reasons</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Batch scan (paste up to 100 addresses)</td><td>—</td><td>Yes</td></tr>
+    <tr><td>CSV export of results</td><td>—</td><td>Yes</td></tr>
+    <tr><td>Watchlist with daily re-scan</td><td>—</td><td>Yes</td></tr>
+    <tr><td>Email alert when a watchlisted token turns risky</td><td>—</td><td>Yes</td></tr>
+    <tr><td>REST API access (1,000 calls / day)</td><td>—</td><td>Yes</td></tr>
+    <tr><td>Priority data refresh</td><td>—</td><td>Yes</td></tr>
+  </table>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="lead">One license, works in the browser and through the API. No per-seat pricing.</p>
+  <div class="price-grid">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="amount">$0</div>
+      <div class="per">forever</div>
+      <ul><li>Single token scans</li><li>Full written risk report</li><li>No account needed</li></ul>
+      <a class="btn btn-ghost" href="https://47-85-60-231.sslip.io/solscope/">Start scanning</a>
+    </div>
+    <div class="plan best">
+      <h3>Pro — monthly</h3>
+      <div class="amount">$9</div>
+      <div class="per">per month, cancel anytime</div>
+      <ul><li>Batch scan up to 100 addresses</li><li>CSV export</li><li>Watchlist + daily re-scan</li><li>Email alerts</li><li>API, 1,000 calls/day</li></ul>
+      <a class="btn btn-primary" href="contact.html">Get Pro</a>
+    </div>
+    <div class="plan">
+      <h3>Pro — yearly</h3>
+      <div class="amount">$59</div>
+      <div class="per">per year (save 45%)</div>
+      <ul><li>Everything in monthly</li><li>API, 5,000 calls/day</li><li>Priority support</li></ul>
+      <a class="btn btn-ghost" href="contact.html">Get Pro</a>
+    </div>
+  </div>
+  <p style="color:var(--dim);font-size:13.5px;margin-top:18px">Prices in USD. Payments are processed by Paddle, our merchant of record, which also handles any applicable sales tax.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div style="margin-top:24px">
+    <details><summary>Is this financial advice?</summary><p>No. SolScope is a screening tool. It reports on-chain facts — who can mint, how concentrated the holders are, what slippage looks like — and turns them into a score. It does not tell you to buy or sell anything.</p></details>
+    <details><summary>Where does the data come from?</summary><p>On-chain state is read directly from Solana RPC endpoints (mint authority, freeze authority, holder accounts). Market data comes from CoinGecko and GeckoTerminal. Results are cached for a short period; the report shows how old the data is.</p></details>
+    <details><summary>What happens if a token is too new to score?</summary><p>Brand new tokens sometimes have too few holders or too little liquidity for the score to mean much. In that case the report says so instead of pretending to be confident.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes. Monthly plans can be cancelled at any time from the license page, and you keep access until the end of the paid period. See the <a href="refund.html">refund policy</a>.</p></details>
+    <details><summary>Do you keep the addresses I scan?</summary><p>Single scans are not tied to an identity. Pro watchlists are stored against your license key so the daily re-scan can run. See the <a href="privacy.html">privacy policy</a>.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-links">
+    <a href="refund.html">Refund policy</a>
+    <a href="terms.html">Terms of service</a>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div>SolScope is an independent tool and is not affiliated with Solana Labs, CoinGecko, GeckoTerminal or any exchange.</div>
+  <div style="margin-top:10px">© 2026 SolScope</div>
+</div></footer>
+</body>
+</html>
